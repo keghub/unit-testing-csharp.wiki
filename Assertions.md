@@ -58,3 +58,76 @@ Here are some examples:
 - `Assert.That(() => sut.DoSomething(""), Throws.ArgumentException)`
 - `Assert.That(() => sut.DoSomethingElseAsync(), Throws.TypeOf<MyCustomException>())`
 
+## Combining assertions
+Often, the state of the system under test cannot be described in a single statement.
+
+NUnit offers some alternatives to handle this scenario: they mostly overlap but some might not always be applicable and others might not be optimal.
+The first option is to stack several calls to the Assert utilities, one after the other.
+```csharp
+Assert.That(result, Is.Not.Null);
+Assert.That(result, Is.EqualTo("Some expected value"));
+```
+This option is the most intuitive one but its main drawback is that if the first assertion fails, the subsequent ones will not be executed.
+
+The second option is to combine multiple constraints into one using logical operators
+```csharp
+Assert.That(result, new AndConstraint(
+	new NotConstraint(
+		new NullConstraint()
+	),
+	new EqualConstraint("Some expected value")
+));
+```
+
+The same can also be achieved using the fluent syntax helpers
+```csharp
+Assert.That(result, Is.Not.Null.And.EqualTo("Some expected value"));
+```
+
+The problem with this approach is that the combined constraints can only target the same "actual value". There are ways to explore properties of an object but since strings are used to navigate the properties, it can create issues in the future.
+```csharp
+var result = new {IsSuccess = true, Value = 1};
+Assert.That(result, Has.Property("IsSuccess").True.And.Property("Value").EqualTo(1));
+```
+The third option comes in help in this case.
+By leveraging `Assert.Multiple`, developers can cluster together multiple assertions with the guarantee that all will be executed even if any of them were to fail.
+```csharp
+Assert.Multiple(() => 
+{
+	Assert.That(result.IsSuccess, Is.True);
+	Assert.That(result.Value, Is.GreaterThan(0));
+});
+```
+[Here is the official documentation regarding this option.](https://github.com/nunit/docs/wiki/Multiple-Asserts)
+
+## Evaluating collections
+Sometimes, tests need to assert the state of collections of items. NUnit includes constraints that help dealing with collections and their items.
+
+When comparing two collections, the following scenarios are supported
+- The two collections must contain the same elements in the same order: `Assert.That(actual, Is.EqualTo(expected))`
+- The two collections must contain the same elements in any order: `Assert.That(actual, Is.EquivalentTo(expected))`
+- One collection is a subset of the other: `Assert.That(actual, Is.SubsetOf(expected))`
+- One collection is a superset of the other: `Assert.That(actual, Is.SupersetOf(expected))`
+- The tested collection is empty: `Assert.That(actual, Is.Empty)`
+
+Furthermore, the constraints `AllItemsConstraint`, `SomeItemsConstraint` and `NoItemConstraint` allow to make assertions about the items of the collection. 
+
+Like for other constraints, these ones too have fluent equivalents
+- All items must match the condition: `Assert.That(collection, Has.All.GreaterThan(0))`
+- At least 1 item must match the condition: `Assert.That(collection, Has.Some.GreaterThan(0))`
+- No item must match the condition: `Assert.That(collection, Has.None.GreaterThan(0))`
+- Exactly the specified number of items must match the condition: `Assert.That(collection, Has.Exactly(3).GreaterThan(0))`
+
+## Custom constraints
+Since the second parameter of That can be any object implementing the `IResolveConstraint` interface, developers can create custom constraints and use them in the `That` method
+- `Assert.That(result, new MyCustomConstraint(expectedValue))`
+
+Custom constraints should be used to glue NUnit with other libraries or to test specific aspects of the domain.
+
+Custom constraints should be avoided as a mean to combine multiple assertions.
+
+## Assumptions
+Assumptions are intended to express the state a test must be in to provide a meaningful result. They are functionally similar to assertions, however a unmet assumption will produce an _Inconclusive_ test result, as opposed to a Failure.
+
+Assumptions make use of the `Assume` static class.
+`Assume.That` has the same set of overloads as `Assert.That`. 
