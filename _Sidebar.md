@@ -1,4 +1,3 @@
-[Unit testing in C#](Unit-Testing-in-C%23)
 ### Introduction to unit testing
 * [What to test](What-to-test)
 * [When to test](When-to-test)
