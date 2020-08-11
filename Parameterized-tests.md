@@ -92,3 +92,33 @@ public void Test_with_many_parameters (
 	Assert.Pass();
 }
 ```
+
+## `ValueSource` attribute
+Unlike the `Values` attribute, the `ValueSource` attribute allows you to specify a generator method that will generate values for the decorated parameter of the test.
+
+Similarly to the `TestCaseSource` attribute, it supports the following patterns:
+- Use a public static method in the same class of the test by specifying its name
+- Use a public static method in another class by specifying the class type and the method name
+
+The advantage of the `ValueSource` attribute over the `TestCaseSource` attribute is that you can combine with other parameter value attributes. Also, it allows reusing the same generator method over multiple unit tests.
+
+The example below will generate 6 tests (3 email addresses x 2 days of the week).
+```csharp
+[Test]
+public void Test_with_many_parameters (
+	[ValueSource(nameof(GetEmailAddresses))] MailAddress emailAddress,
+	[Values(DayOfWeek.Saturday, DayOfWeek.Sunday)] DayOfWeek dayOfWeek
+)
+{
+	Assert.Pass("{0} {1}", emailAddress, dayOfWeek);
+}
+
+public IEnumerable<MailAddress> GetEmailAddresses()
+{
+	yield return new MailAddress("hello@welcome.com");
+	yield return new MailAddress("hello+plus@welcome.com");
+	yield return new MailAddress("hello.with.dots@welcome.com");
+}
+```
+
+More information can be found on the official documentation page for the `ValueSource` attribute ([see documentation](https://github.com/nunit/docs/wiki/ValueSource-Attribute)).
