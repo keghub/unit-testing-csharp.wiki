@@ -38,3 +38,23 @@ The comparer can be
 Finally, the `SameAsConstraint` checks that the two variables are referencing the same object.
 
 [Here is the official documentation regarding the SameAsConstraint.](https://docs.nunit.org/articles/nunit/writing-tests/constraints/SameAsConstraint.html)
+
+## Expecting exceptions
+Sometimes we expect our code to throw an exception under given conditions.
+
+As for normal assertions, NUnit provides several utilities to test whether the system under test throws an exception.
+
+Following the Constraint model showed earlier, developers can use overloads of the `That` method to assert the expected behavior.
+
+The two basic overloads that will be used in this scenario are:
+- `That(TestDelegate, IResolveConstraint)`
+- `That(AsyncTestDelegate, IResolveConstraint)`
+
+`TestDelegate` and `AsyncTestDelegate` simply represent any synchronous and asynchronous action.
+
+Additionally, NUnit provides helper methods aiming at describing the expected exception in a fluent manner.
+Here are some examples:
+- `Assert.That(() => sut.DoSomething(null), Throws.ArgumentNullException)`
+- `Assert.That(() => sut.DoSomething(""), Throws.ArgumentException)`
+- `Assert.That(() => sut.DoSomethingElseAsync(), Throws.TypeOf<MyCustomException>())`
+
