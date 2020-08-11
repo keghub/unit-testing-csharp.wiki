@@ -15,3 +15,26 @@ Here are some examples of assertions builts using the constraints model
 `That` supports multiple overloads that allow to specify the message to be returned in case of failure and more.
 
 [Here is a list of all built-in constraints available in NUnit.](https://docs.nunit.org/articles/nunit/writing-tests/constraints/Constraints.html)
+
+## Comparing values
+Asserting equality between two values is less intuitive than one would think because several aspects need to be taken in consideration.
+
+By default, the `EqualConstraint`  uses the closest override of the `Object.Equals` method.
+
+When comparing numeric types, developers can use the methods `Within` to specify the tolerance, both in absolute and relative terms. Comparison constraints like `GreaterThan`, `GreaterOrEqualThan`, `LessThan` and `LessOrEqualThan` also expose the `Within` methods.
+
+When comparing strings, developers can use `IgnoreCase` to perform a case-insensitive comparison.
+
+If that is not enough, the developer can specify how the equality check is performed by using the method Using to specify a comparer.
+
+The comparer can be
+- An instance of a class implementing `IEquatableComparer` or `IEquatableComparer<T>`
+- An instance of a class implementing `IComparer` or `IComparer<T>`
+- An instance of a class inheriting from `Comparison<T>`
+- A `Func<T, T, bool>` delegate
+
+[Here is the official documentation regarding the EqualConstraint.](https://docs.nunit.org/articles/nunit/writing-tests/constraints/EqualConstraint.html)
+
+Finally, the `SameAsConstraint` checks that the two variables are referencing the same object.
+
+[Here is the official documentation regarding the SameAsConstraint.](https://docs.nunit.org/articles/nunit/writing-tests/constraints/SameAsConstraint.html)
