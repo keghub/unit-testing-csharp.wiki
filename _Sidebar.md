@@ -26,14 +26,14 @@
 * [Events](Events)
 * [Verifications](Verifications)
 * Advanced topics
-  * Base class
-  * Mock customizations
-  * Implicit mocks
-  * Mock repository
-  * Custom matchers
-  * Multiple interfaces
-  * Protected members
-  * Generic methods
+  * [Base class](Base-class)
+  * [Mock customizations](Mock-customization)
+  * [Implicit mocks](Implicit-mocks)
+  * [Mock repository](Mock-repository)
+  * [Custom matchers](Custom-matchers)
+  * [Multiple interfaces](Multiple-interfaces)
+  * [Protected members](Protected-members)
+  * [Generic methods](Generic-methods)
 
 ### AutoFixture
 * Fixture
