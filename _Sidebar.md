@@ -7,6 +7,7 @@
 * [Dealing with dependencies](Dealing-with-dependencies)
 
 ### NUnit
+* Quick glance at NUnit
 * How to create a test project based on NUnit
 * Anatomy of a test fixture
 * Lifecycle of a test fixture
