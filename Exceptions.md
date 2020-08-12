@@ -5,7 +5,7 @@ var mock = new Mock<IService>();
 mock.Setup(p => p.DoSomething())
     .Callback(() => throw new Exception());
 ```
-To streamline the configuration of methods throwing exceptions, Moq has special constructs targeting this scenario: Throws and ThrowsAsync.
+To streamline the configuration of methods throwing exceptions, Moq has special constructs targeting this scenario: `Throws` and `ThrowsAsync`.
 
 Both methods accept an instance of any Exception type.
 ```csharp
@@ -15,7 +15,7 @@ mock.Setup(p => p.DoSomething())
 mock.Setup(p => p.DoSomethingAsync())
     .ThrowsAsync(new Exception("My custom exception"));
 ```
-Additionally, Throws can also instantiate an exception given its type.
+Additionally, `Throws` can also instantiate an exception given its type.
 ```csharp
 mock.Setup(p => p.DoSomething())
     .Throws<Exception>();
