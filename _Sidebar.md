@@ -34,6 +34,7 @@
   * [Multiple interfaces](Multiple-interfaces)
   * [Protected members](Protected-members)
   * [Generic methods](Generic-methods)
+  * [Delegates](Delegates)
 
 ### AutoFixture
 * [Quick glance at AutoFixture](Quick-glance-at-AutoFixture)
