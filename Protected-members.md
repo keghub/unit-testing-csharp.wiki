@@ -44,3 +44,36 @@ mock.Protected()
     .SetupSet<int>("Count", ItExpr.IsAny<int>())
     .Callback((int value) => Debug.WriteLine($"Count set to {value}"));
 ```
+
+## Configuring members using a mapping type
+Configuring members by name and without explicit typing can be avoided by instructing Moq to use a mapping type as reference.
+
+The following interface mimics the protected methods exposed by the `ServiceBase` class.
+```csharp
+public interface IServiceBaseMapping
+{
+    void Step1();
+    void Step2(string value);
+    int Count { get; set; }
+}
+```
+Once this type is declared, it's possible to use more comfortable methods to configure the protected methods.
+```
+mock.Protected()
+    .As<IServiceBaseMapping>()
+    .Setup(p => p.Step1())
+    .Callback(() => Debug.WriteLine("Step1"));
+```
+Parameters can be defined using `It` as usual.
+```csharp
+mock.Protected()
+    .As<IServiceBaseMapping>()
+    .Setup(p => p.Step2(It.IsAny<string>()))
+    .Callback((string value) => Debug.WriteLine($"Step2: {value}"));
+```
+Also properties are more comfortable to configure when using a mapping type
+```csharp
+mock.Protected()
+    .As<IServiceBaseMapping>()
+    .SetupProperty(p => p.Count, 42);
+```
