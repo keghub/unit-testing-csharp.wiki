@@ -29,12 +29,12 @@ Naming plays an important role.
 
 Unit tests should be named so that relevant information is available at a quick glance. Depending on which programming language you are using, you might be forced to follow some naming rules when creating unit tests.
 
-In C#, unit tests must follow the method naming syntax rules. A way to convey all the relevant information following the C# method naming rules, is the following: <MethodName>_should_<expectation>_when_<condition>
+In C#, unit tests must follow the method naming syntax rules. A way to convey all the relevant information following the C# method naming rules, is the following: `<MethodName>_should_<expectation>_when_<condition>`
 
 Some examples
-- Constructor_should_throw_when_parameters_are_null
-- Echo_should_return_incoming_message
-- Echo_should_throw_when_incoming_message_is_null
+- `Constructor_should_throw_when_parameters_are_null`
+- `Echo_should_return_incoming_message`
+- `Echo_should_throw_when_incoming_message_is_null`
 
 ## Fast
 As mentioned earlier, unit tests need to be fast.
