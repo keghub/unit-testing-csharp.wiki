@@ -1,7 +1,9 @@
 One of the most common tasks that were solved with callbacks is throwing an exception when a certain method is invoked with a given set of parameters.
 ```csharp
 var mock = new Mock<IService>();
-mock.Setup(p => p.DoSomething()).Callback(() => throw new Exception());
+
+mock.Setup(p => p.DoSomething())
+    .Callback(() => throw new Exception());
 ```
 To streamline the configuration of methods throwing exceptions, Moq has special constructs targeting this scenario: Throws and ThrowsAsync.
 
