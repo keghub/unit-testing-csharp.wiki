@@ -27,3 +27,12 @@ Alternatively, Moq can return a new mock, assuming the return type is somehow mo
 ```csharp
 var mock = new Mock<IService> { DefaultValue = DefaultValue.Mock };
 ```
+
+## Custom DefaultValueProvider
+Rather than relying on the built-in Default Value behaviors presented earlier, developers can customize this aspect by specifying a `DefaultValueProvider`.
+```csharp
+public class MyCustomDefaultValueProvider : DefaultValueProvider { ... }
+
+var mock = new Mock<IService> { DefaultValueProvider = new MyCustomDefaultValueProvider() };
+```
+Whilst publicly available, this extension seam should be used sparingly and mostly when integrating with other libraries.
