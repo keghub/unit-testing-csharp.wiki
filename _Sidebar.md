@@ -43,3 +43,9 @@
 * [Register](Register)
 * [Inject](Inject)
 * [Data annotations](Data-annotations)
+* Extensions
+  * [Idioms](Idioms)
+  * [Seeds](Seeds)
+* Glue libraries
+  * [NUnit](NUnit-glue-library)
+  * [AutoMoq](AutoMoq-glue-library)
