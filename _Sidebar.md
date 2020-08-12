@@ -36,9 +36,10 @@
   * [Generic methods](Generic-methods)
 
 ### AutoFixture
-* Fixture
-* Create and Build
-* Customize
-* Register
-* Inject
-* Data annotations
+* [Quick glance at AutoFixture](Quick-glance-at-AutoFixture)
+* [Fixture](Fixture)
+* [Create and Build](Create-and-build)
+* [Customize](Customize)
+* [Register](Register)
+* [Inject](Inject)
+* [Data annotations](Data-annotations)
