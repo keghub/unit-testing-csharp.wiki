@@ -22,7 +22,10 @@ mock.Setup(p => p.GetValueAsync()).ReturnsAsync(123);
 ## Computed return values
 While configuring the mock, there might be the need for computing the return value based on the incoming inputs. To handle this scenario, `Returns` and `ReturnsAsync` have a set of overloads accepting a delegate instead of a finite value.
 ```csharp
-mock.Setup(p => p.Add(It.IsAny<int>(), It.IsAny<int>()).Returns((int first, int second) => first + second);
-mock.Setup(p => p.AddAsync(It.IsAny<int>(), It.IsAny<int>()).ReturnsAsync((int first, int second) => first + second);
+mock.Setup(p => p.Add(It.IsAny<int>(), It.IsAny<int>())
+    .Returns((int first, int second) => first + second);
+
+mock.Setup(p => p.AddAsync(It.IsAny<int>(), It.IsAny<int>())
+    .ReturnsAsync((int first, int second) => first + second);
 ```
 Note that the delegate must match the method signature and will be lazily invoked when the method is invoked. 
