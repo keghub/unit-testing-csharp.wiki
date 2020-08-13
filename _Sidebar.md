@@ -44,6 +44,10 @@
 * [Register](Register)
 * [Inject](Inject)
 * [Data annotations](Data-annotations)
+* Advanced topics
+  * [Relays](Relays)
+  * [Specimen builders](Specimen-builders)
+  * [Tricks](Tricks)
 * Extensions
   * [Idioms](Idioms)
   * [Seeds](Seeds)
