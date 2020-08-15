@@ -1,10 +1,8 @@
 Despite its complex architecture, AutoFixture exposes a very simple programming interface wrapped by the `Fixture` type.
 
-Developers can use its parameterless constructor to obtain an instance based on the default configuration. This configuration includes the wiring for the different parts of the framework and configurations for the most common types of the BCL.
+A `Fixture` uses a graph of `ISpecimenBuilder`s to serve requests to create auto-generated values (also known as Specimens or [Anonymous Variables](http://blogs.msdn.com/b/ploeh/archive/2008/11/17/anonymous-variables.aspx)).
 
-```csharp
-var fixture = new Fixture();
-```
+Developers can use its parameterless constructor to obtain an instance based on the default configuration. This configuration includes the wiring for the different parts of the framework and configurations for the most common types of the BCL.
 
 `Fixture` implements the `IFixture` interface that exposes all common operations and properties available.
 
@@ -23,3 +21,5 @@ var fixture = new Fixture();
 
 ## Extension methods
 On top of the methods above, several extension methods are defined on the `IFixture` type. These extension methods are all built on the basic operations exposed by `IFixture`. The most important ones will be presented in depth later on.
+
+[Here you can have a glance at the internal architecture of AutoFixture](https://github.com/AutoFixture/AutoFixture/wiki/Internal-Architecture)
