@@ -24,6 +24,7 @@ public void ValidateEmail_supports_common_email_addresses(string emailAddress)
 
     // ACT
     var result = sut.ValidateEmail(emailAddress);
+
     // ASSERT
     Assert.That(result.IsValid, Is.True);
 }
