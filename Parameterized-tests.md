@@ -19,9 +19,13 @@ In the sample below, NUnit will find three unit tests, one for each test email a
 [TestCase("hello.with.dots@welcome.com")]
 public void ValidateEmail_supports_common_email_addresses(string emailAddress)
 {
-	var sut = new EmailValidator();
-	var result = sut.ValidateEmail(emailAddress);
-	Assert.That(result.IsValid, Is.True);
+    // ASSEMBLE
+    var sut = new EmailValidator();
+
+    // ACT
+    var result = sut.ValidateEmail(emailAddress);
+    // ASSERT
+    Assert.That(result.IsValid, Is.True);
 }
 ```
 You can check the official documentation for additional information ([see documentation](https://github.com/nunit/docs/wiki/TestCase-Attribute)).
@@ -40,18 +44,21 @@ Here is an example of the first case.
 [Test, TestCaseSource("GetEmailAddresses")]
 public void ValidateEmail_supports_common_email_addresses(MailAddress emailAddress)
 {
-	var sut = new EmailValidator();
+    // ASSEMBLE
+    var sut = new EmailValidator();
 
-	var result = sut.ValidateEmail(emailAddress);
+    // ACT
+    var result = sut.ValidateEmail(emailAddress);
 
-	Assert.That(result.IsValid, Is.True);
+    // ASSERT
+    Assert.That(result.IsValid, Is.True);
 }
 
 public static IEnumerable<MailAddress> GetEmailAddresses()
 {
-	yield return new MailAddress("hello@welcome.com");
-	yield return new MailAddress("hello+plus@welcome.com");
-	yield return new MailAddress("hello.with.dots@welcome.com");
+    yield return new MailAddress("hello@welcome.com");
+    yield return new MailAddress("hello+plus@welcome.com");
+    yield return new MailAddress("hello.with.dots@welcome.com");
 }
 ```
 
