@@ -14,24 +14,30 @@ public class FileLoader
 [Test]
 public void Load_retrieves_file()
 {
+    // ASSEMBLE
     var fileName = "my_file.txt";
 	
     var sut = new FileLoader();
-	
+
+    // ACT
     var result = sut.Load(fileName);
-	    
+
+    // ASSERT	    
     Assert.That(result, Is.Not.Null);
 }
 
 [Test]
 public async Task LoadAsync_retrieves_file()
 {
+    // ASSEMBLE
     var fileName = "my_file.txt";
 
     var sut = new FileLoader();
 
+    // ACT
     var result = await sut.LoadAsync(fileName);
 
+    // ASSERT
     Assert.That(result, Is.Not.Null);
 }
 ```
