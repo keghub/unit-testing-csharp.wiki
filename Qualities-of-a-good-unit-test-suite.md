@@ -15,7 +15,7 @@ It is usually suggested having the test library reflecting the file system struc
 ## Easy to run
 Tests are meant to be executed. Making sure that developers have the tools to quickly execute the tests is capital.
 
-Ideally, unit tests should be every time the developer modifies a file. Each IDE has different ways of supporting this. For example, Visual Studio supports a feature called Live Unit Tests that automatically execute tests as the source code is being written.
+Ideally, unit tests should be run every time the developer modifies a file. Each IDE has different ways of supporting this. For example, Visual Studio supports a feature called Live Unit Tests that automatically execute tests as the source code is being written.
 
 Finally, tests’ execution should be part of the CI/CD pipeline.
 
