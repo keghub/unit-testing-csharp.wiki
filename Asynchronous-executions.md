@@ -4,28 +4,35 @@ NUnit supports out of the box asynchronous methods by wrapping properly executin
 
 Here are two tests testing the synchronous and asynchronous methods of the same component.
 ```csharp
+public class FileLoader
+{
+    public string Load(string filePath) { ... }
+
+    public Task<string> LoadAsync(string filePath) { ... }
+}
+
 [Test]
 public void Load_retrieves_file()
 {
-	var fileName = "my_file.txt";
+    var fileName = "my_file.txt";
 	
-	var sut = new FileLoader();
+    var sut = new FileLoader();
 	
-	var result = sut.Load(fileName);
-	
-	Assert.That(result, Is.Not.Null);
+    var result = sut.Load(fileName);
+	    
+    Assert.That(result, Is.Not.Null);
 }
 
 [Test]
 public async Task LoadAsync_retrieves_file()
 {
-	var fileName = "my_file.txt";
+    var fileName = "my_file.txt";
 
-	var sut = new FileLoader();
+    var sut = new FileLoader();
 
-	var result = await sut.LoadAsync(fileName);
+    var result = await sut.LoadAsync(fileName);
 
-	Assert.That(result, Is.Not.Null);
+    Assert.That(result, Is.Not.Null);
 }
 ```
 Please notice how the second test:
