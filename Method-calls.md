@@ -23,7 +23,16 @@ mock.SetupSequence(p => p.GetSomething(It.IsAny<string>())
     .Returns(3);
 ```
 
-When a mock is configured like above, repeated calls will receive the specified result in sequence. (`Returns` will be explained more in details later)
+When a mock is configured like above, repeated calls will receive the specified result in sequence. (`Returns` will be explained more in details later).
+
+In case the configured method has no return type, Pass can be used to configure an uneventful invocation.
+
+```csharp
+mock.SetupSequence(p => p.DoSomething(It.IsAny<string>()))
+    .Pass()
+    .Pass()
+    .Pass();
+```
 
 ## Calls in sequence
 Another scenario supported by Moq is the one of setting up calls in sequence, across different methods and even across different mocks. To be able to properly verify the calling sequence, it's best to set the mocks using the strict mode, more information on this in the advanced section of this guide.
