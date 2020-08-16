@@ -11,9 +11,9 @@
 * [Anatomy of a test fixture](Anatomy-of-a-test-fixture)
 * [Lifecycle of a test fixture](Lifecycle-of-a-test-fixture)
 * [Assertions](Assertions)
-* [Assumptions](Assumptions)
 * [Asynchronous executions](Asynchronous-executions)
 * [Parameterized tests](Parameterized-tests)
+* [Assumptions](Assumptions)
 * [Describing your tests](Describing-your-tests)
 
 ### Moq
