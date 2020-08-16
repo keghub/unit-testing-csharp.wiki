@@ -50,7 +50,7 @@
   * [Building complex types](Building-complex-types)
   * [Relays](Relays)
   * [Generators](Generators)
-  * [Specimen builders](Specimen-builders)
+  * [Custom specimen builders](Custom-specimen-builders)
   * [Tricks](Tricks)
 * Extensions
   * [Idioms](Idioms)
