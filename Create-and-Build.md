@@ -1,6 +1,6 @@
 AutoFixture gives its users the ability to quickly create anonymous variables or to customize how they are created, totally or partially.
 
-The snippets below will be based on the following custom type
+The snippets below will be based on the following custom types
 ```csharp
 public class Person
 {
@@ -16,6 +16,13 @@ public class Person
 }
 
 public class Pet { ... }
+
+public class Car
+{
+    public void AssignOwner(Person person) => Owner = owner;
+
+    public Person Owner { get; }
+}
 ```
 
 ## `Create`
@@ -65,6 +72,19 @@ var person = fixture.Build<Person>()
 
 Assert.That(person.FirstName, Is.Null);
 Assert.That(person.LastName, Is.Null);
+```
+
+### `WithAutoProperties`
+Opposite to `OmitAutoProperties`, `WithAutoProperties` forces the assignment of values to properties, even if it had been disabled on the fixture
+
+```csharp
+fixture.OmitAutoProperties = true;
+
+var person = fixture.Build<Person>()
+                    .WithAutoProperties()
+                    .Create();
+
+Assert.That(person.FirstName, Is.Not.Null);
 ```
 
 ### `With` 
@@ -141,3 +161,32 @@ Assert.That(person2.Pets, Is.Null);
 
 Also, since delegates can be null too, developers need to cast null to the type of the property to help the compiler picking the right overload.
 
+### `FromFactory`
+
+Some types are too complex to build for AutoFixture to guess. In these cases developers can use the `FromFactory` construct to instruct AutoFixture.
+
+Like for the `With` construct, `FromFactory` allows the developer to specify a function delegate that will be used to generate the object. There are overloads who accept from 0 to 4 arguments. AutoFixture will provide a value for each requested argument.
+
+```csharp
+var person = fixture.Build<Person>()
+                    .FromFactory((string firstName, string lastName) => new Person { FirstName = firstName, LastName = lastName })
+                    .Create();
+```
+
+On top of these overloads, `FromFactory` has an overload accepting an `ISpecimenBuilder` for more advanced scenarios.
+
+### `Do`
+
+If the value to be built requires some methods to be invoked as part of its creation, you can use the `Do` construct to instruct AutoFixture to do so.
+
+```
+var person = fixture.Create<Person>();
+
+var car = fixture.Build<Car>()
+                 .Do(c => c.AssignOwner(person))
+                 .Create();
+
+Assert.That(car.Owner, Is.SameAs(person));
+```
+
+[You can find additional information about `Do` on this blog post from the author of AutoFixture](https://blog.ploeh.dk/2009/06/09/CallingMethodsWhileBuildingAnonymousVariablesWithAutoFixture/)
