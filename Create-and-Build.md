@@ -115,16 +115,8 @@ var person = fixture.Build<Person>()
 Assert.That(person.FirstName, Is.EqualTo("John"));
 ```
 
-#### With a parameterless factory method
-This overload is used to provide a lazily-evaluated factory method used to generate the value of the property
-```csharp
-var person = fixture.Build<Person>()
-                    .With(p => p.DateOfBirth, () => DateTime.Today)
-                    .Create();
-```
-
-#### With a factory method with parameter
-This overload is used to provide a lazily-evaluated factory method used to generate the value of the property. Unlike the previous overload, AutoFixture will create and provide an instance of the requested argument type.
+#### With a factory method
+This overload is used to provide a lazily-evaluated factory method used to generate the value of the property. The factory method can have either no or one parameter. If requested, AutoFixture will create and provide an instance of the requested argument type.
 ```csharp
 var person = fixture.Build<Person>()
                     .With(p => p.FirstName, (int ordinal) => $"John {ordinal}")
