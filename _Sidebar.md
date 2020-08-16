@@ -42,8 +42,6 @@
 * [Fixture](Fixture)
 * [Create and Build](Create-and-build)
 * [Type customization](Type-customization)
-* [Register](Register)
-* [Inject](Inject)
 * [Data annotations](Data-annotations)
 * Advanced topics
   * [Building simple types](Building-simple-types)
