@@ -123,6 +123,20 @@ var person = fixture.Build<Person>()
                     .Create();
 ```
 
+If more than one argument is needed, developers can request for a tuple composed by the needed types.
+```csharp
+var person = fixture.Build<Person>()
+                    .With(p => p.FirstName, ((string seed, int ordinal) p) => $"{p.seed} {p.ordinal}")
+                    .Create();
+```
+
+Finally, developers can request for an instance of `IFixture`. If so, the same instance will be passed.
+```csharp
+var person = fixture.Build<Person>()
+                    .With(p => p.FirstName, (IFixture f) => $"John {f.Create<int>()}")
+                    .Create();
+```
+
 ### `Without`
 
 The `Without` construct can be used to disable the generation of the value for a specific property without affecting other properties.
