@@ -6,11 +6,11 @@ var mock = new Mock<IService>();
 mock.Setup(p => p.DoSomething()).Callback(() => Debug.WriteLine("Here"));
 ```
 When configuring methods with arguments, the Callback method can accept two types of delegates.
-- A parameterless Action
+- A parameterless `Action`
 ```csharp
 mock.Setup(p => p.DoSomethingMore(It.IsAny<int>())).Callback(() => Debug.WriteLine($"Incoming call"));
 ```
-- An Action with the same parameters of the configured method. In this case the incoming parameters are forwarded to the given delegate
+- An `Action` with the same parameters of the configured method. In this case the incoming parameters are forwarded to the given delegate
 ```csharp
 mock.Setup(p => p.DoSomethingMore(It.IsAny<int>())).Callback((int a) => Debug.WriteLine($"Incoming call: {a}"));
 ```
