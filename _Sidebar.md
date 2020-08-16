@@ -47,6 +47,7 @@
 * [Data annotations](Data-annotations)
 * Advanced topics
   * [Relays](Relays)
+  * [Generators](Generators)
   * [Specimen builders](Specimen-builders)
   * [Tricks](Tricks)
 * Extensions
