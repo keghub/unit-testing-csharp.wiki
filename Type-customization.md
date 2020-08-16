@@ -27,3 +27,18 @@ var person = fixture.Build<Person>()
 Assert.That(person.FirstName, Is.EqualTo("Sam"));
 Assert.That(person.LastName, Is.EqualTo("Smith"));
 ```
+
+## `Register`
+
+Certain customizations are so common that AutoFixture offers shortcuts to them.
+
+The `Register` extension method can be used as replacement for a customization composed by a call to `FromFactory` followed by `OmitAutoProperties`.
+
+```csharp
+fixture.Customize<Person>(c => c
+    .FromFactory((string firstName, string lastName) => new Person { FirstName = firstName, LastName = lastName })
+    .OmitAutoProperties());
+
+fixture.Register<Person>((string firstName, string lastName) => new Person { FirstName = firstName, LastName = lastName });
+```
+In the snippet above, the two commands are equivalent.
