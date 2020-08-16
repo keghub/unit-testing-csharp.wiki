@@ -46,6 +46,8 @@
 * [Inject](Inject)
 * [Data annotations](Data-annotations)
 * Advanced topics
+  * [Building simple types](Building-simple-types)
+  * [Building complex types](Building-complex-types)
   * [Relays](Relays)
   * [Generators](Generators)
   * [Specimen builders](Specimen-builders)
