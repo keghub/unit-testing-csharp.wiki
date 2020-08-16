@@ -41,7 +41,7 @@
 * [Quick glance at AutoFixture](Quick-glance-at-AutoFixture)
 * [Fixture](Fixture)
 * [Create and Build](Create-and-build)
-* [Customize](Customize)
+* [Type customization](Type-customization)
 * [Register](Register)
 * [Inject](Inject)
 * [Data annotations](Data-annotations)
