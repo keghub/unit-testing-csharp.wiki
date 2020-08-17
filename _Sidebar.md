@@ -44,7 +44,7 @@
 * [Type customization](Type-customization)
 * [Data annotations](Data-annotations)
 * Advanced topics
-  * [Default builders](Default-builders)
+  * [Default configurations](Default-configurations)
   * [Building complex types](Building-complex-types)
   * [Relays](Relays)
   * [Generators](Generators)
