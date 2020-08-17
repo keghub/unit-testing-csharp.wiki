@@ -34,4 +34,16 @@ Assert.That(dateTime, Is.GreaterOrEqualThan(DateTime.Today.AddYears(-2)));
 Assert.That(dateTime, Is.LessOrEqualThan(DateTime.Today.AddYears(2)));
 ```
 
+## Uri
 
+The default builder for `Uri` is the [`UriGenerator`](https://github.com/AutoFixture/AutoFixture/blob/master/Src/AutoFixture/UriGenerator.cs).
+
+The `UriGenerator` delegates the scheme creation to a `UriSchemeGenerator` configured to return `http` by default.
+
+## MailAddress
+
+The default builder for the `MailAddress` type is the [`MailAddressGenerator`](https://github.com/AutoFixture/AutoFixture/blob/master/Src/AutoFixture/MailAddressGenerator.cs).
+
+This generator splits the email address into two parts that can be independently customized:
+- a `EmailAddressLocalPart`, generated via a `EmailAddressLocalPartGenerator`
+- a `DomainName`, generated via a `DomainNameGenerator`
