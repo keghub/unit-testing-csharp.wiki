@@ -20,11 +20,11 @@ It generates random characters from the printable ASCII character set (`!` (33) 
 
 The default builder for strings is an instance of [`StringGenerator`](https://github.com/AutoFixture/AutoFixture/blob/master/Src/AutoFixture/StringGenerator.cs).
 
-It returns randomly generated Guids as string using the format `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`.
+It returns randomly generated `Guid`s as string using the format `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`.
 
 ## Dates and times
 
-The default builder for DateTime is the [`RandomDateTimeSequenceGenerator`](https://github.com/AutoFixture/AutoFixture/blob/master/Src/AutoFixture/RandomDateTimeSequenceGenerator.cs).
+The default builder for `DateTime` is the [`RandomDateTimeSequenceGenerator`](https://github.com/AutoFixture/AutoFixture/blob/master/Src/AutoFixture/RandomDateTimeSequenceGenerator.cs).
 
 It generates a date and a time between 2 years prior and 2 years after the current date.
 
