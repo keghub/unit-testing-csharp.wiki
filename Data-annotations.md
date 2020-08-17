@@ -29,3 +29,5 @@ Since the support is built-in, types decorated with the supported data annotatio
 var fixture = new Fixture();
 var contact = fixture.Create<Contact>();
 ```
+
+The snippet above will generate an object whose properties will match the specified limits.
