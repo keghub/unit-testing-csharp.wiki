@@ -6,13 +6,20 @@ There is an exhaustive Quickstart page available [here](https://github.com/Moq/m
 
 This is a typical usage of Moq
 ```csharp
-var mock = new Mock<IFoo>();
-mock.Setup(p => p.DoSomething(It.IsAny<string>())).Returns(true);
-var service = new Service(mock.Object);
+[Test]
+public void Ping_invokes_DoSomething()
+{
+    // ARRANGE
+    var mock = new Mock<IFoo>();
+    mock.Setup(p => p.DoSomething(It.IsAny<string>())).Returns(true);
+    var service = new Service(mock.Object);
 
-service.Ping();
+    // ACT
+    service.Ping();
 
-mock.Verify(p => p.DoSomething("PING"), Times.Once());
+    // ASSERT
+    mock.Verify(p => p.DoSomething("PING"), Times.Once());
+}
 ```
 
 The snippet shows the most traditional way of using Moq to create dependency-free unit tests.
