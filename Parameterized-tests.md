@@ -19,7 +19,7 @@ In the sample below, NUnit will find three unit tests, one for each test email a
 [TestCase("hello.with.dots@welcome.com")]
 public void ValidateEmail_supports_common_email_addresses(string emailAddress)
 {
-    // ASSEMBLE
+    // ARRANGE
     var sut = new EmailValidator();
 
     // ACT
@@ -45,7 +45,7 @@ Here is an example of the first case.
 [Test, TestCaseSource("GetEmailAddresses")]
 public void ValidateEmail_supports_common_email_addresses(MailAddress emailAddress)
 {
-    // ASSEMBLE
+    // ARRANGE
     var sut = new EmailValidator();
 
     // ACT
