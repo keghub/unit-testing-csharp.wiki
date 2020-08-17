@@ -12,20 +12,15 @@ This is the simplest usage of AutoFixture
 [Test]
 public void Echo_should_return_incoming_message()
 {
-    // ASSEMBLE
-
+    // ARRANGE
     var fixture = new Fixture();
-
     var sut = fixture.Create<EchoService>();
-
     var message = fixture.Create<string>();
 
     // ACT
-
     var result = sut.Echo(message);
 
     // ASSERT
-
     Assert.That(result, Is.EqualTo(message));
 }
 ```
