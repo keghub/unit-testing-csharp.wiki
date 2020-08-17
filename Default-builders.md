@@ -26,12 +26,12 @@ It returns randomly generated Guids as string using the format `xxxxxxxx-xxxx-xx
 
 The default builder for DateTime is the [`RandomDateTimeSequenceGenerator`](https://github.com/AutoFixture/AutoFixture/blob/master/Src/AutoFixture/RandomDateTimeSequenceGenerator.cs).
 
-It generates a date and a time between 2 years prior and 2 years after the current time.
+It generates a date and a time between 2 years prior and 2 years after the current date.
 
 ```csharp
 var dateTime = fixture.Create<DateTime>();
-Assert.That(dateTime, Is.GreaterOrEqualThan(DateTime.Now.AddYears(-2)));
-Assert.That(dateTime, Is.LessOrEqualThan(DateTime.Now.AddYears(2)));
+Assert.That(dateTime, Is.GreaterOrEqualThan(DateTime.Today.AddYears(-2)));
+Assert.That(dateTime, Is.LessOrEqualThan(DateTime.Today.AddYears(2)));
 ```
 
 
