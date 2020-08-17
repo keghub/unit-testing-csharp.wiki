@@ -51,11 +51,9 @@ With this fake dependency in place, we can now create a unit test that passes an
 [Test]
 public void SendCommand_forwards_commands_to_dependency()
 {
-	// ASSEMBLE
+	// ARRANGE
 	const string command = "TEST_COMMAND";
-	
 	var dependency = new FakeDependency();
-	
 	var sut = new MyService(dependency);
 	
 	// ACT
@@ -71,11 +69,9 @@ Mocking frameworks exist to avoid this problem. Rather than create a new class f
 [Test]
 public void SendCommand_forwards_commands_to_dependency()
 {
-	// ASSEMBLE
+	// ARRANGE
 	const string command = "TEST_COMMAND";
-
 	var dependency = Mock.Of<IDependency>();
-
 	var sut = new MyService(dependency);
 
 	// ACT
