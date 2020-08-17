@@ -14,7 +14,7 @@ public class FileLoader
 [Test]
 public void Load_retrieves_file()
 {
-    // ASSEMBLE
+    // ARRANGE
     var fileName = "my_file.txt";
 	
     var sut = new FileLoader();
@@ -29,7 +29,7 @@ public void Load_retrieves_file()
 [Test]
 public async Task LoadAsync_retrieves_file()
 {
-    // ASSEMBLE
+    // ARRANGE
     var fileName = "my_file.txt";
 
     var sut = new FileLoader();
