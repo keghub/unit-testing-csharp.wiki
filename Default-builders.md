@@ -1,0 +1,37 @@
+AutoFixture comes with a set of default builders so that most common scenarios are supported out-of-the-box.
+
+These builders can be overridden with ad-hoc customizations or when building an anonymous variable.
+
+## Numbers
+
+The default builder for numbers is the [`RandomNumericSequenceGenerator`](https://github.com/AutoFixture/AutoFixture/blob/master/Src/AutoFixture/RandomNumericSequenceGenerator.cs).
+
+It supports the following types: `Byte`, `Decimal`, `Double`, `Int16`, `Int32`, `Int64`, `SByte`, `Single`, `UInt16`, `UInt32`, `UInt64`.
+
+Unique numbers are generated randomly from the set `[1, 255]`. Once these are used up they are then be generated from the set `[256, 65 535]`. And finally from the set `[65 536,  2 147 483 647]`. When all numbers within the final set have been used AutoFixture will start again from the first set.
+
+## Chars
+
+The default builder for chars is the [`RandomCharSequenceGenerator`](https://github.com/AutoFixture/AutoFixture/blob/master/Src/AutoFixture/RandomCharSequenceGenerator.cs).
+
+It generates random characters from the printable ASCII character set (`!` (33) to `~` (126)).
+
+## Strings
+
+The default builder for strings is an instance of [`StringGenerator`](https://github.com/AutoFixture/AutoFixture/blob/master/Src/AutoFixture/StringGenerator.cs).
+
+It returns randomly generated Guids as string using the format `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`.
+
+## Dates and times
+
+The default builder for DateTime is the [`RandomDateTimeSequenceGenerator`](https://github.com/AutoFixture/AutoFixture/blob/master/Src/AutoFixture/RandomDateTimeSequenceGenerator.cs).
+
+It generates a date and a time between 2 years prior and 2 years after the current time.
+
+```csharp
+var dateTime = fixture.Create<DateTime>();
+Assert.That(dateTime, Is.GreaterOrEqualThan(DateTime.Now.AddYears(-2)));
+Assert.That(dateTime, Is.LessOrEqualThan(DateTime.Now.AddYears(2)));
+```
+
+
