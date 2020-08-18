@@ -47,3 +47,9 @@ The default builder for the `MailAddress` type is the [`MailAddressGenerator`](h
 This generator splits the email address into two parts that can be independently customized:
 - a `EmailAddressLocalPart`, generated via a `EmailAddressLocalPartGenerator`
 - a `DomainName`, generated via a `DomainNameGenerator`
+
+## Collections
+
+AutoFixture has a built-in support for many collection types: `Dictionary`, `SortedDictionary`, `SortedList`, `Collection`, `List`, `HashSet`, `SortedSet`, `ObservableCollection`, and `Array`.
+
+Also, AutoFixture natively supports common collection interfaces like `IDictionary`, `IReadOnlyDictionary`, `ICollection`, `IReadOnlyCollection`, `IList`, `IReadOnlyList`, `ISet`, and `IEnumerable`. When requested, AutoFixture will return a type implementing the requested interface.
