@@ -84,7 +84,7 @@ The same can also be achieved using the fluent syntax helpers
 Assert.That(result, Is.Not.Null.And.EqualTo("Some expected value"));
 ```
 
-The problem with this approach is that the combined constraints can only target the same "actual value". There are ways to explore properties of an object but since strings are used to navigate the properties, it can create issues in the future.
+The problem with this approach is that the combined constraints can only target the same "actual value". There are ways to explore properties of an object by passing the name of the property as string. Unfortunately, using strings to navigate properties isn't the most optimal approach as there is no check from the compiler and causing the test to fail if the properties were to be renamed in the future.
 ```csharp
 var result = new {IsSuccess = true, Value = 1};
 Assert.That(result, Has.Property("IsSuccess").True.And.Property("Value").EqualTo(1));
