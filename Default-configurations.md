@@ -34,6 +34,34 @@ Assert.That(dateTime, Is.GreaterOrEqualThan(DateTime.Today.AddYears(-2)));
 Assert.That(dateTime, Is.LessOrEqualThan(DateTime.Today.AddYears(2)));
 ```
 
+## Enums
+
+The [`EnumGenerator`](https://github.com/AutoFixture/AutoFixture/blob/master/Src/AutoFixture/EnumGenerator.cs) is the default builder for enumerations.
+
+It returns all the values of the enumeration in order. When all values are used, it starts from the first value again.
+
+## Collections
+
+AutoFixture has a built-in support for many collection types: `Dictionary`, `SortedDictionary`, `SortedList`, `Collection`, `List`, `HashSet`, `SortedSet`, `ObservableCollection`, and `Array`.
+
+Also, AutoFixture natively supports common collection interfaces like `IDictionary`, `IReadOnlyDictionary`, `ICollection`, `IReadOnlyCollection`, `IList`, `IReadOnlyList`, `ISet`, and `IEnumerable`. When requested, AutoFixture will return a type implementing the requested interface.
+
+## Tuple and ValueTuple
+
+AutoFixture is able to generate out-of-the-box anonymous variables of both `Tuple` and `ValueTuple` types.
+
+```csharp
+var tuple = fixture.Create<Tuple<string, int>>();
+
+var valueTuple = fixture.Create<ValueTuple<string, int>>();
+```
+
+In the case of ValueTuple, it also supports the simplified syntax.
+
+```csharp
+var valueTuple = fixture.Create<(string, int)>();
+```
+
 ## Uri
 
 The default builder for `Uri` is the [`UriGenerator`](https://github.com/AutoFixture/AutoFixture/blob/master/Src/AutoFixture/UriGenerator.cs).
@@ -48,8 +76,11 @@ This generator splits the email address into two parts that can be independently
 - a `EmailAddressLocalPart`, generated via a `EmailAddressLocalPartGenerator`
 - a `DomainName`, generated via a `DomainNameGenerator`
 
-## Collections
+## Fixed values
 
-AutoFixture has a built-in support for many collection types: `Dictionary`, `SortedDictionary`, `SortedList`, `Collection`, `List`, `HashSet`, `SortedSet`, `ObservableCollection`, and `Array`.
+For some types, the default configuration of AutoFixture is to return well-known values.
 
-Also, AutoFixture natively supports common collection interfaces like `IDictionary`, `IReadOnlyDictionary`, `ICollection`, `IReadOnlyCollection`, `IList`, `IReadOnlyList`, `ISet`, and `IEnumerable`. When requested, AutoFixture will return a type implementing the requested interface.
+Here is a list of these cases:
+- `IPAddress` is registered with the value `IPAddress.Loopback`
+- `Encoding` is registered with the value `Encoding.UTF8`
+- `CultureInfo` is registered with the value `CultureInfo.InvariantCulture`
