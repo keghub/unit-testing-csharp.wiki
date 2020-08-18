@@ -25,6 +25,11 @@ public class Service
         _foo.DoSomething("PING");
     }
 }
+
+public interface IFoo
+{
+    bool DoSomething(string command);
+}
 ```
 Let's write a test that uses Moq to verify that the method `Ping` uses the `IFoo.DoSomething` method by passing it a well-known string.
 
@@ -45,8 +50,37 @@ public void Ping_invokes_DoSomething()
 }
 ```
 
-The snippet shows the most traditional way of using Moq to create dependency-free unit tests.
-- Initially, a new mock is created by specifying the mocked type using the generic syntax. 
-- Next, the mock is configured by using the method `Setup` to specify incoming parameters and return values. In this case, Moq is instructed so that any invocation (i.e. any `string`) of the method `DoSomething` returns `true`.
-- Once the mock is configured, the mocked object can be accessed or fed to the system under test's constructor using the `Object` property.
-- Finally, once the system under test has been exerted, we can use the `Verify` method to verify that the expected call had actually happened. In this example, we verify that `DoSomething` was invoked exactly one time with the string `"PING"` as parameter.
+The unit test in the snippet is quite condensed and few things are happening. Let's look at it line by line.
+
+```csharp
+var mock = new Mock<IFoo>();
+```
+Initially, a new mock is created by specifying the mocked type. In this example, the created object is of type `Mock<IFoo>´.
+
+```csharp
+mock.Setup(p => p.DoSomething(It.IsAny<string>())).Returns(true);
+```
+Next, the mock is configured by using the method `Setup` to specify incoming parameters and return values.
+- The `Setup` construct is used to configure expectations on the invocations of a method of the mocked type. At this time developers can set expectations on the incoming parameters too.
+- The `Returns` construct is used to specify the return values of the mocked method.
+
+In this case, Moq is instructed so that any invocation (i.e. any `string`) of the method `DoSomething` returns `true`. Thanks to Moq's strongly-typed API, it's impossible to configure a method with wrong types.
+
+```csharp
+var service = new Service(mock.Object);
+```
+Once the mock is configured, the mocked object can be accessed or fed to the system under test's constructor using the `Object` property.
+
+This concludes the _Arrange_ phase of the test.
+
+```csharp
+service.Ping();
+```
+This line represents the _Act_ phase of the test: the system under test is exerted by invoking its `Ping` method.
+
+```csharp
+mock.Verify(p => p.DoSomething("PING"), Times.Once());
+```
+Finally, we can use the `Verify` method to verify that the expected call had actually happened. In this example, we verify that `DoSomething` was invoked exactly once with the string `"PING"` as parameter.
+
+Once created, a mock keeps track of every invocation on the mocked object and gives developers the possibility to verify that a specific call has occurred.
