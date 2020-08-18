@@ -22,7 +22,7 @@ It generates random characters from the printable ASCII character set (`!` (33) 
 
 The default builder for strings is an instance of [`StringGenerator`](https://github.com/AutoFixture/AutoFixture/blob/master/Src/AutoFixture/StringGenerator.cs).
 
-It returns randomly generated `Guid`s as string using the format `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`.
+It returns randomly generated `Guid` as string using the format `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx`.
 
 ## Dates and times
 
