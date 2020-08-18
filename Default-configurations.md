@@ -8,7 +8,9 @@ The default builder for numbers is the [`RandomNumericSequenceGenerator`](https:
 
 It supports the following types: `Byte`, `Decimal`, `Double`, `Int16`, `Int32`, `Int64`, `SByte`, `Single`, `UInt16`, `UInt32`, `UInt64`.
 
-Unique numbers are generated randomly from the set `[1, 255]`. Once these are used up they are then be generated from the set `[256, 65 535]`. And finally from the set `[65 536,  2 147 483 647]`. When all numbers within the final set have been used AutoFixture will start again from the first set.
+Unique numbers are generated randomly from the set `[1, 255]`. Once these are used up they are then be generated from the set `[256, 65 535]`. And finally from the set `[65 536,  2 147 483 647]`.
+
+When all numbers within the final set have been used AutoFixture will start again from the first set.
 
 ## Chars
 
