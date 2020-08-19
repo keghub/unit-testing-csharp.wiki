@@ -7,7 +7,7 @@
 
 ### NUnit
 * [Quick glance at NUnit](Quick-glance-at-NUnit)
-* [How to create a test project based on NUnit](How-to-create-a-test-project-based-on-NUnit)
+* [Creating a NUnit test project](Creating-a-NUnit-test-project)
 * [Anatomy of a test fixture](Anatomy-of-a-test-fixture)
 * [Lifecycle of a test fixture](Lifecycle-of-a-test-fixture)
 * [Assertions](Assertions)
