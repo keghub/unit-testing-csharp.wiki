@@ -58,7 +58,7 @@ var tuple = fixture.Create<Tuple<string, int>>();
 var valueTuple = fixture.Create<ValueTuple<string, int>>();
 ```
 
-In the case of ValueTuple, it also supports the simplified syntax.
+In the case of `ValueTuple`, it also supports the simplified syntax.
 
 ```csharp
 var valueTuple = fixture.Create<(string, int)>();
