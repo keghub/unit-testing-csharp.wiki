@@ -20,3 +20,8 @@ To use the file system watcher, simply execute the following command in your pre
 ```
 dotnet watch test
 ```
+
+## Visual Studio Code
+_WIP_
+## Visual Studio 2019
+_WIP_
