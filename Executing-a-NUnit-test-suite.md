@@ -1,6 +1,6 @@
 There are several ways to execute the tests of a suite.
 
-## .NET Core SDK console tool
+## .NET Core SDK
 
 The .NET Core SDK includes a test runner utility able to execute all compatible test suites: `dotnet test`. Creating a test project using the `dotnet new` template like explained [earlier](Creating-a-NUnit-test-project) includes all the necessary.
 
