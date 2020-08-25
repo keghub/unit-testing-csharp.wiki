@@ -1,5 +1,5 @@
 ### Introduction to unit testing
-* [What to test](What-to-test.md)
+* [What to test](What-to-test)
 * [When to test](When-to-test)
 * [Qualities of a good unit test suite](Qualities-of-a-good-unit-test-suite)
 * [Qualities of a good unit test](Qualities-of-a-good-unit-test)
