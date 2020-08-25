@@ -39,3 +39,6 @@ To avoid confusion, it is best to cast the null as the intended type.
 var mock = new Mock<MyAbstractClass>();
 mock.Setup(p => p.Property).Returns(null as string);
 ```
+
+Later versions of the C# compiler will not selected the wrong overload but return an error at compile time
+> CS0121 The call is ambiguous between the following methods or properties: 'IReturns<TMock, TResult>.Returns(TResult)' and 'IReturns<TMock, TResult>.Returns(Func<TResult>)'
