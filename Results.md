@@ -29,16 +29,3 @@ mock.Setup(p => p.AddAsync(It.IsAny<int>(), It.IsAny<int>())
     .ReturnsAsync((int first, int second) => first + second);
 ```
 Note that the delegate must match the method signature and will be lazily invoked when the method is invoked. 
-
-## Returning `null`
-Due to how type inference and overload resolution works in C#, `Returns(null)` will not behave as expected. Specifically, C# will give priority to the `Returns<T>(Func<T>)` overload over the `Returns<T>(T)` one.
-
-To avoid confusion, it is best to cast the null as the intended type.
-
-```csharp
-var mock = new Mock<MyAbstractClass>();
-mock.Setup(p => p.Property).Returns(null as string);
-```
-
-Later versions of the C# compiler will not selected the wrong overload but return an error at compile time
-> CS0121 The call is ambiguous between the following methods or properties: 'IReturns<TMock, TResult>.Returns(TResult)' and 'IReturns<TMock, TResult>.Returns(Func<TResult>)'

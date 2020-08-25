@@ -8,7 +8,6 @@
 ### NUnit
 * [Quick glance at NUnit](Quick-glance-at-NUnit)
 * [Creating a NUnit test project](Creating-a-NUnit-test-project)
-* [Executing a NUnit test suite](Executing-a-NUnit-test-suite)
 * [Anatomy of a test fixture](Anatomy-of-a-test-fixture)
 * [Lifecycle of a test fixture](Lifecycle-of-a-test-fixture)
 * [Assertions](Assertions)
@@ -46,7 +45,7 @@
 * [Data annotations](Data-annotations)
 * Advanced topics
   * [Default configurations](Default-configurations)
-  * [Building custom types](Building-custom-types)
+  * [Building complex types](Building-complex-types)
   * [Relays](Relays)
   * [Generators](Generators)
   * [Custom specimen builders](Custom-specimen-builders)
