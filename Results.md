@@ -31,7 +31,7 @@ mock.Setup(p => p.AddAsync(It.IsAny<int>(), It.IsAny<int>())
 Note that the delegate must match the method signature and will be lazily invoked when the method is invoked. 
 
 ## Returning `null`
-Due to how type inference and overload selecting works in C#, `Returns(null)` will not behave as expected. Specifically, C# will give priority to the `Returns<T>(Func<T>)` overload over the `Returns<T>(T)` one.
+Due to how type inference and overload resolution works in C#, `Returns(null)` will not behave as expected. Specifically, C# will give priority to the `Returns<T>(Func<T>)` overload over the `Returns<T>(T)` one.
 
 To avoid confusion, it is best to cast the null as the intended type.
 
